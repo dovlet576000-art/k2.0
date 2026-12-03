@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Kitaphana</title>
+  <desc id="desc">Открытая книга с зелёными страницами и пером — логотип электронной библиотеки Kitaphana.</desc>
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#39945f"/>
+      <stop offset="1" stop-color="#155b3a"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eaf4ed"/>
+    </linearGradient>
+    <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#71c889"/>
+      <stop offset="1" stop-color="#176b43"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Open book cover -->
+  <path d="M170 220 Q300 183 475 222 Q555 241 600 285 Q645 241 725 222 Q900 183 1030 220
+           L1030 315 Q870 279 725 316 Q642 338 600 367 Q558 338 475 316 Q330 279 170 315 Z"
+        fill="url(#cover)"/>
+  <!-- Left and right pages -->
+  <path d="M190 207 Q350 166 486 207 Q557 229 590 282 L590 337 Q540 292 470 282 Q328 253 190 288 Z"
+        fill="url(#page)" stroke="#d8e9dc" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M1010 207 Q850 166 714 207 Q643 229 610 282 L610 337 Q660 292 730 282 Q872 253 1010 288 Z"
+        fill="url(#page)" stroke="#d8e9dc" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M600 282 L600 365" fill="none" stroke="#0f5837" stroke-width="8" stroke-linecap="round"/>
+  <!-- Page lines -->
+  <g fill="none" stroke="#8dbd9a" stroke-width="7" stroke-linecap="round">
+    <path d="M280 224 Q405 199 515 251"/>
+    <path d="M272 252 Q405 228 520 278"/>
+    <path d="M700 251 Q810 199 920 224"/>
+    <path d="M680 278 Q795 228 928 252"/>
+  </g>
+  <!-- Feather -->
+  <path d="M598 292 C586 215 602 122 718 48 C773 14 835 7 885 18
+           C879 89 839 150 775 188 C719 222 655 253 598 292 Z"
+        fill="url(#feather)" stroke="#155b3a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M600 292 C659 205 742 117 866 35" fill="none" stroke="#d8f0dd" stroke-width="5" stroke-linecap="round"/>
+  <path d="M682 204 Q718 171 756 158 M733 133 Q772 108 813 91 M642 245 Q669 225 698 215"
+        fill="none" stroke="#b3e1bd" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wordmark -->
+  <text x="600" y="405" text-anchor="middle" fill="#1e6b43"
+        font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="76" font-weight="700"
+        letter-spacing="1">Kitaphana</text>
+</svg>
