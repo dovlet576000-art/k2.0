@@ -1,0 +1,7 @@
+{
+  "appId": "com.kitaphana.reader",
+  "appName": "Kitaphana",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#f4f6f3" }
+}
