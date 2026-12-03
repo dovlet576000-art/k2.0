@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitaphana</title>
+<link rel="icon" type="image/png" href="icons/appIcon.png">
+<style>
+:root{--bg:#f4f6f3;--paper:#fff;--ink:#202a25;--mute:#7b877f;--line:#e5ebe5;--acc:#24734c;--accbg:#e8f3ec;--rail:#f8faf7;--fs:19px;--w:42rem;--ff:Cambria,Georgia,"Times New Roman",serif;--hf:Georgia,serif;--sh:0 12px 35px rgba(30,55,40,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#17201a;--paper:#202b23;--ink:#e8efe9;--mute:#93a197;--line:#2f3d33;--acc:#5fbf8a;--accbg:#27402f;--rail:#1b2620;--sh:none}}
+:root[data-theme="dark"]{--bg:#17201a;--paper:#202b23;--ink:#e8efe9;--mute:#93a197;--line:#2f3d33;--acc:#5fbf8a;--accbg:#27402f;--rail:#1b2620;--sh:none}
+:root[data-theme="sepia"]{--bg:#e6d9bd;--paper:#f6efdc;--ink:#3b2f1e;--mute:#7a6a50;--line:#d3c3a0;--acc:#9a5b1f;--accbg:#ecdcb8;--rail:#ddcfae}
+:root[data-theme="green"]{--bg:#dfeadf;--paper:#f6fbf4;--ink:#1f3326;--mute:#587060;--line:#bcd2bf;--acc:#2e7d4f;--accbg:#d5ebdc;--rail:#d3e3d4}
+:root[data-theme="night"]{--bg:#000;--paper:#0b0b0b;--ink:#c8c8c8;--mute:#808080;--line:#222;--acc:#ff9f43;--accbg:#2a1d0c;--rail:#050505}
+:root[data-theme="contrast"]{--bg:#000;--paper:#000;--ink:#ff0;--mute:#fff;--line:#fff;--acc:#0ff;--accbg:#003;--rail:#000}
+:root[data-theme="aero"]{--bg:#c4d7ee;--paper:#fff;--ink:#1a1a1a;--mute:#555;--line:#8aa4c4;--acc:#2a64a8;--accbg:#d8e8fb;--rail:#e4edf9;--ff:Cambria,Georgia,serif}
+:root[data-theme="aero"] .top,:root[data-theme="aero"] header.rh{background:linear-gradient(#f4f8fd,#c9dcf2 50%,#bad1ec)}
+:root[data-theme="aero"] button,:root[data-theme="aero"] .btn,:root[data-theme="aero"] select,:root[data-theme="aero"] input{border-color:#707070;border-radius:3px}
+:root[data-theme="aero"] button,:root[data-theme="aero"] .btn{background:linear-gradient(#f6f6f6 48%,#dcdcdc 52%,#c9c9c9)}
+:root[data-theme="aero"] button:hover,:root[data-theme="aero"] .btn:hover{background:linear-gradient(#eaf6fd 48%,#bee6fd 52%,#a7d9f5);border-color:#3c7fb1}
+:root[data-theme="aero"] .pri{background:linear-gradient(#6fa7e0,#2a64a8 52%,#1f5aa0);color:#fff;border-color:#1b4d8a}
+:root[data-theme="aero"] main,:root[data-theme="aero"] aside{box-shadow:0 0 0 1px #fff inset,0 2px 8px rgba(30,60,110,.35)}
+:root[data-theme="contrast"] mark.hl{color:#000}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;min-height:100vh}
+[hidden]{display:none!important}
+button,.btn,input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+input,textarea{cursor:text;width:100%}
+input:focus,textarea:focus{border-color:var(--acc)}
+button:hover,.btn:hover{background:var(--accbg)}
+.pri{background:var(--acc);color:var(--paper);border-color:var(--acc);box-shadow:0 5px 13px rgba(36,115,76,.22)}.pri:hover{filter:brightness(1.1);background:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 17px;font-weight:650;border-radius:12px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sidebar{background:var(--paper);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--acc);display:grid;place-items:center;color:var(--paper);font:700 22px var(--hf);box-shadow:0 6px 15px rgba(36,115,76,.25)}
+.brand b{font:700 19px var(--hf);letter-spacing:.2px}.brand small{display:block;color:var(--mute);font-size:11px}
+.nl{color:var(--mute);font-size:10px;font-weight:700;letter-spacing:1.5px;padding:0 12px;margin-bottom:8px}
+#rail{display:flex;flex-direction:column;gap:6px}
+#shl{display:grid;gap:4px}
+#rail .sh{display:flex;align-items:center;gap:12px;text-align:left;border:0;background:none;width:100%;padding:9px 12px;border-radius:11px;color:var(--mute);font-size:13px}
+#rail .sh::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9d6cb;flex:none}
+#shl .sh:nth-child(5n+2)::before{background:#d7a66f}#shl .sh:nth-child(5n+3)::before{background:#8aa6c9}#shl .sh:nth-child(5n+4)::before{background:#b49ac7}#shl .sh:nth-child(5n+5)::before{background:#82ad8d}
+#rail .sh span:last-child{margin-left:auto;font-size:11px;opacity:.8}
+#rail .sh:hover{background:var(--rail)}
+#rail .sh[aria-current="true"]{background:var(--accbg);font-weight:650;color:var(--acc)}
+#rail input{margin-top:10px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-height:78px;padding:12px 38px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.crumb{font-size:13px;color:var(--mute)}.crumb b{color:var(--ink)}.sp{flex:1}
+#thl{width:40px;height:40px;padding:0;border-radius:12px}
+#trans0{padding:0 40px;color:var(--acc);font-size:13px}#trans0:empty{display:none}#trans0:not(:empty){padding-top:10px}
+.content{max-width:1450px;margin:auto;padding:34px 40px 60px}
+.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.eyebrow{color:var(--acc);font-size:11px;font-weight:750;letter-spacing:1.8px}
+.welcome h1{font:600 32px/1.2 var(--hf);margin:8px 0 7px;letter-spacing:-.6px}.welcome p{color:var(--mute);margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.actions select{height:42px;border-radius:12px;max-width:240px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px 19px;display:flex;align-items:center;gap:14px}
+.stat-ico{width:42px;height:42px;border-radius:13px;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-size:19px}
+.stat strong{font:600 22px var(--hf);display:block}.stat small{color:var(--mute);font-size:12px}
+.sech{display:flex;align-items:center;gap:10px;margin:30px 0 15px}.sech h2{font:600 21px var(--hf);margin:0}.sech small{color:var(--mute)}
+.continue{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.continue.one{grid-template-columns:1fr}
+.cc{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;gap:17px;align-items:center}
+.mc{width:68px;height:91px;border-radius:5px;flex:none;box-shadow:inset 4px 0 rgba(0,0,0,.2)}
+.ci{min-width:0;flex:1}.ci small{color:var(--acc);font-weight:700;font-size:10px;letter-spacing:1px}
+.ci b{display:block;font:600 17px var(--hf);margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ci p{margin:0 0 9px;color:var(--mute);font-size:12px}
+.resume{background:var(--accbg);color:var(--acc);font-weight:700;border:0;white-space:nowrap}
+.dz{border:1px dashed var(--line);border-radius:17px;background:var(--rail);display:grid;place-items:center;text-align:center;padding:18px;color:var(--mute);cursor:pointer}
+.dz:hover{border-color:var(--acc)}.dz b{color:var(--ink);font-size:13px;display:block}.dz span{font-size:11px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 18px}
+.card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cv{aspect-ratio:3/4;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;border-radius:9px 14px 14px 9px;padding:18px 15px;color:#fff;cursor:pointer;box-shadow:inset 5px 0 0 rgba(0,0,0,.2),0 8px 18px rgba(37,60,43,.14);transition:.2s}
+.cv:hover{transform:translateY(-4px);box-shadow:0 14px 25px rgba(37,60,43,.25)}
+.cv::after{content:"";position:absolute;width:120px;height:120px;border:1px solid rgba(255,255,255,.2);border-radius:50%;right:-45px;bottom:-38px;box-shadow:0 0 0 12px rgba(255,255,255,.05),0 0 0 25px rgba(255,255,255,.05)}
+.cv .tiny{font-size:9px;letter-spacing:1.6px;opacity:.8;text-transform:uppercase}
+.cv b{font:600 19px/1.16 var(--hf);margin-top:17px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
+.cv .cf{margin-top:auto;font-size:9px;letter-spacing:1.2px;opacity:.75}
+.meta{padding:8px 2px 0}.meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.meta small{display:block;color:var(--mute);font-size:11px;margin:2px 0 8px}
+.bar,.prog{height:4px;background:var(--line);border-radius:8px;overflow:hidden}.bar i,.prog i{display:block;height:100%;background:var(--acc);border-radius:8px}
+.bf{color:var(--mute);font-size:10px;margin-top:6px}
+.card select{padding:5px 8px;font-size:12px;border-radius:8px}.card .mn{display:flex;gap:6px}.card .mn button{flex:1;padding:4px;font-size:12px;border-radius:8px}
+.empty{color:var(--mute);padding:30px 0;grid-column:1/-1}
+#drop{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:var(--accbg);font-size:22px}#drop.on{display:flex}
+@media (max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:static;height:auto;padding:16px}.top{padding:10px 16px}.content{padding:22px 16px}.stats{gap:8px}.stat{padding:12px 9px}.stat-ico{display:none}.stat strong{font-size:19px}.continue{grid-template-columns:1fr}.welcome h1{font-size:27px}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#trans0{padding:0 16px}}
+/* reader */
+#rd{background:var(--rail);min-height:100vh}
+header.rh{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.focus header.rh{display:block}
+.rb{display:flex;align-items:center;gap:8px;padding:10px 24px}
+.t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 15px var(--hf)}.t small{display:block;font:400 12px "Segoe UI",system-ui,sans-serif;color:var(--mute)}
+.prog{height:3px;border-radius:0}.prog i{width:0;border-radius:0}
+#trans{display:none;padding:8px 24px;background:var(--accbg);color:var(--acc);font-size:13px}#trans.on{display:block}
+.tb{height:4px;border-radius:3px;background:var(--paper);margin-top:6px;overflow:hidden}.tb i{display:block;height:100%;width:0;background:var(--acc)}
+#trans.on .tb i{animation:fill .7s ease-out forwards}@keyframes fill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){#trans.on .tb i{animation-duration:.01s}}
+main{max-width:var(--w);margin:34px auto;padding:58px 66px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+h1.ch{display:flex;flex-direction:column;gap:12px;font:600 31px/1.2 var(--hf);margin:0 0 30px}
+h1.ch b{font:750 11px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:2px;color:var(--acc)}h1.ch b::before{content:"ГЛАВА "}
+.text{font:var(--fs)/1.95 var(--ff)}.text p{margin:0 0 20px;text-indent:24px}
+.text p:first-child{text-indent:0}.text p:first-child::first-letter{float:left;font-size:2.1em;line-height:1;color:var(--acc);padding:5px 6px 0 0}
+mark{background:var(--accbg);color:inherit;border-bottom:2px solid var(--acc)}
+.foot{display:flex;gap:10px;margin-top:34px;align-items:center}.foot button{flex:1;padding:12px}.foot span{font-size:13px;color:var(--mute)}
+#eb{min-height:55vh;font:var(--fs)/1.6 var(--ff);margin:10px 0;resize:vertical}
+.er{display:flex;gap:6px;flex-wrap:wrap}
+aside{position:fixed;inset:0 auto 0 0;width:min(88vw,18rem);background:var(--paper);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .2s;z-index:20;display:flex;flex-direction:column}
+aside.open{transform:none}
+@media (min-width:1000px){aside{transform:none;z-index:1}body.inrd{padding-left:18rem}#menu,#shade{display:none!important}}
+@media (max-width:700px){main{padding:32px 22px;margin:14px 10px}.rb{padding:8px 12px}h1.ch{font-size:26px}}
+.sbk{display:flex;gap:12px;align-items:center;padding:20px 18px 16px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.sbk .mc{width:45px;height:61px}.sbk b{font:600 14px var(--hf);display:block}.sbk small{font-size:11px;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px 14px 8px}.tabs button{border:0;border-radius:8px;padding:8px 10px;font-size:11px;background:var(--rail);color:var(--mute)}.tabs button[aria-selected="true"]{background:var(--accbg);color:var(--acc);font-weight:700}
+.pn{overflow:auto;flex:1;padding:8px 14px}
+.pn button.it{display:block;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:9px;color:var(--mute);font-size:12px}.pn button.it small{display:block;color:var(--mute);font-size:10px;margin-top:3px;opacity:.85}
+.pn button.it:hover{background:var(--rail)}.pn button[aria-current="true"]{background:var(--accbg);color:var(--acc);font-weight:700}
+.done::before{content:"✓ ";color:var(--acc)}
+.row{display:flex;gap:8px;align-items:center;margin:10px 0}.row label{flex:1}
+mark.hl{border-bottom:0;cursor:pointer}mark.hl.q{border-bottom:2px solid var(--acc)}
+mark.hl[data-c="y"]{background:rgba(255,213,0,.5)}mark.hl[data-c="g"]{background:rgba(76,175,80,.42)}mark.hl[data-c="p"]{background:rgba(244,114,182,.42)}mark.hl[data-c="b"]{background:rgba(66,165,245,.42)}
+#hb{position:fixed;z-index:30;display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#hb .sw{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid var(--line)}#hb button{padding:4px 8px}
+.qi{border-left:3px solid var(--acc);padding:9px 11px;margin:12px 0;background:var(--rail);border-radius:0 9px 9px 0}.qi blockquote{margin:0 0 4px;font:italic 13px/1.6 var(--hf);cursor:pointer}.qi small{color:var(--mute);display:block}.qi .er{margin-top:4px}.qi button{padding:2px 8px;font-size:12px;border-radius:8px}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15;display:none}#shade.on{display:block}
+html{-webkit-text-size-adjust:100%}button,.btn,.cv,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bmr{display:flex;align-items:center}.bmr .it{flex:1}.bmr .x{border:0;background:none;color:var(--mute);padding:8px 12px}
+@media (pointer:coarse){button,.btn,select,input{min-height:44px}.tabs button{min-height:40px}.card .mn button,.card select{min-height:40px}#hb button{min-height:36px}#hb .sw{width:34px;height:34px;min-height:0}#thl{min-width:44px}.cv:hover{transform:none}}
+
+/* Kitaphana visual refresh — brand, library and reader */
+:root{--bg:#f3f6f1;--paper:#fffefa;--ink:#1d3025;--mute:#718076;--line:#e1e9e0;--acc:#216b45;--accbg:#e8f2e9;--rail:#f7faf6;--sh:0 16px 42px rgba(27,65,42,.08);--hf:Georgia,"Times New Roman",serif}
+body{background:var(--bg);letter-spacing:.005em}
+.app{grid-template-columns:264px minmax(0,1fr)}
+.sidebar{padding:27px 19px;background:var(--paper);border-right:1px solid var(--line);gap:30px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0 8px 12px}
+.brand img{display:block;width:min(100%,190px);height:70px;object-fit:contain;object-position:left center}
+.brand-caption{color:#7b897f;font-size:11px;padding-left:4px;letter-spacing:.04em}
+.nl{font-size:10px;letter-spacing:1.6px;color:#859187}
+#rail .sh{padding:11px 13px;border-radius:12px;font-size:13px}
+#rail .sh[aria-current="true"]{background:#e8f2e9;color:#216b45}
+#rail input{margin-top:12px;border-radius:12px;background:#fbfcfa}
+#rail .er button,#shdel{font-size:12px;padding:8px 9px}
+.top{min-height:72px;padding:12px clamp(20px,3vw,46px);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(14px)}
+.content{max-width:1480px;padding:38px clamp(20px,3vw,46px) 70px}
+.welcome{margin-bottom:30px;align-items:center}
+.welcome h1{font-size:36px;letter-spacing:-.8px;color:var(--ink)}
+.welcome p{font-size:14px;color:#7a887e}
+.eyebrow{letter-spacing:2px;color:#397d53}
+.actions select{max-width:220px;border-radius:13px}
+.btn{border-radius:13px;height:44px}
+.pri{background:linear-gradient(135deg,#2c8051,#1d633f);border-color:#216b45;box-shadow:0 7px 18px rgba(33,107,69,.18);color:#fff}
+.stats{gap:16px;margin-bottom:34px}
+.stat{border:1px solid #e6ece4;border-radius:18px;padding:18px 20px;box-shadow:0 5px 18px rgba(35,65,42,.035)}
+.stat-ico{border-radius:14px;background:#edf5ed;color:#2d754b}
+.stat strong{font-size:24px;color:var(--ink)}
+.sech{margin:34px 0 16px;align-items:baseline}
+.sech h2{font-size:22px;color:var(--ink)}
+.cc{border:1px solid #e4ebe2;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(35,65,42,.045)}
+.mc{border-radius:7px 11px 11px 7px;box-shadow:inset 4px 0 rgba(0,0,0,.18),0 7px 16px rgba(20,40,25,.15)}
+.resume{padding:11px 16px;border-radius:12px;background:#eaf3e9;color:#216b45}
+.dz{border-radius:20px;border-color:#cbd9cb;background:#f8fbf7}
+#grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:24px 20px}
+.card{gap:7px}
+.cv{border-radius:10px 16px 16px 10px;box-shadow:inset 5px 0 0 rgba(0,0,0,.18),0 10px 24px rgba(37,60,43,.13)}
+.cv b{font-size:20px}
+.meta{padding:8px 3px 0}
+.meta b{font-size:13px}
+.card select{border-radius:10px}
+.card .mn button{border-radius:9px}
+/* Reading surface */
+#rd{background:var(--bg)}
+header.rh{background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(14px)}
+.rb{padding:12px clamp(12px,2vw,28px);gap:10px}
+.rb button{border-radius:11px}
+.t{font-size:16px;color:var(--ink)}
+main{max-width:790px;margin:32px auto;padding:clamp(34px,5vw,68px) clamp(24px,6vw,76px);border:1px solid #e8ece5;border-radius:20px;box-shadow:0 12px 36px rgba(31,59,39,.055)}
+h1.ch{font-size:34px;line-height:1.24;margin-bottom:34px}
+.text{line-height:2.05;color:var(--ink)}
+.text p{margin-bottom:22px}
+.foot{padding-top:12px;border-top:1px solid var(--line)}
+.foot button{border-radius:12px}
+aside{background:var(--paper);border-color:var(--line);box-shadow:12px 0 36px rgba(28,55,35,.07)}
+.sbk{padding:22px 18px}
+.tabs{gap:5px}
+.tabs button{border-radius:10px;padding:9px 11px}
+.pn button.it{border-radius:10px}
+#hb{border-radius:14px;box-shadow:0 10px 28px rgba(20,40,25,.18)}
+button,select,input,textarea,.btn{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+button:focus-visible,.btn:focus-visible{outline:3px solid rgba(47,126,78,.28);outline-offset:2px}
+@media (min-width:761px) and (max-width:1100px){.app{grid-template-columns:224px minmax(0,1fr)}.sidebar{padding:22px 14px}.content{padding:30px 24px}#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px}.welcome h1{font-size:31px}}
+@media (max-width:760px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .sidebar{position:relative;top:auto;height:auto;overflow:visible;padding:10px 14px 12px;gap:10px;border-right:0;border-bottom:1px solid #e3ebe2}
+ .brand{flex-direction:row;align-items:center;gap:8px;padding:0 2px 6px}
+ .brand img{width:104px;height:40px;object-fit:contain;object-position:left center;flex:0 0 104px}
+ .brand-caption{font-size:10px;padding:0;margin-left:auto;text-align:right;max-width:none;white-space:nowrap;flex:0 1 auto;color:var(--mute)}
+ .sidebar>div:nth-child(2){display:flex;align-items:center;gap:8px;min-width:0}
+ .sidebar .nl{display:none}
+ #rail{display:flex;flex-direction:row;align-items:center;gap:7px;min-width:0;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+ #rail::-webkit-scrollbar{display:none}
+ #shl{display:flex;gap:6px;flex:none}
+ #rail .sh{white-space:nowrap;width:auto;padding:8px 11px;background:#f3f7f2;font-size:12px}
+ #rail input,#rail .er,#shdel{display:none}
+ .top{min-height:56px;padding:8px 10px;gap:6px;flex-wrap:nowrap;overflow:hidden}
+ .top .crumb{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+ .top .sp{display:none}
+ #lang{flex:0 0 88px;width:88px;min-width:0;max-width:88px}
+ #thm0{flex:0 1 112px;width:112px;min-width:0;padding:7px 5px;font-size:11px}
+ #thl{flex:0 0 36px;width:36px;height:36px}
+ .content{padding:22px 14px 44px}
+ .welcome{align-items:flex-start;gap:14px;margin-bottom:20px}
+ .welcome h1{font-size:28px;margin-top:6px}
+ .welcome p{font-size:12px;max-width:270px}
+ .actions{width:100%;gap:8px}
+ .actions select{order:3;max-width:100%;width:100%;font-size:12px}
+ .actions .btn{flex:1;justify-content:center;padding:0 10px;font-size:12px}
+ .stats{gap:8px;margin-bottom:24px}
+ .stat{padding:12px 9px;border-radius:13px;justify-content:center;text-align:center}
+ .stat-ico{display:none}
+ .stat strong{font-size:20px}
+ .stat small{font-size:10px}
+ .sech{margin:25px 0 12px;flex-wrap:wrap}
+ .sech h2{font-size:19px}
+ .sech small{font-size:11px}
+ .continue{grid-template-columns:1fr;gap:10px}
+ .cc{padding:13px;gap:12px;border-radius:16px;flex-wrap:wrap}
+ .cc .mc{width:54px;height:72px}
+ .ci b{font-size:14px}
+ .resume{width:100%;padding:10px}
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 13px}
+ .cv{padding:14px 12px}
+ .cv b{font-size:16px;margin-top:13px}
+ .meta b{font-size:12px}
+ .card select{font-size:11px}
+ #trans0{padding:0 14px}
+ header.rh .rb{padding:8px 10px;gap:5px}
+ .rb button{padding:8px 9px;font-size:12px}
+ .t{font-size:13px}
+ #ed{font-size:0;padding:8px 10px}
+ #ed::after{content:"✎";font-size:16px}
+ main{margin:10px 8px;padding:30px 20px;border-radius:16px}
+ h1.ch{font-size:27px;margin-bottom:25px}
+ .text{font-size:var(--fs);line-height:1.9}
+ .foot{gap:7px}
+ .foot button{padding:10px 6px;font-size:12px}
+ .foot span{font-size:10px;text-align:center}
+ aside{width:min(92vw,360px)}
+ .tabs{padding:6px 10px;gap:3px}
+ .tabs button{padding:8px 9px;font-size:10px}
+}
+@media (max-width:380px){.brand img{width:92px;height:36px;flex-basis:92px}.brand-caption{font-size:9px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat small{font-size:9px}#grid{gap:14px 10px}}
+
+
+/* Mobile/tablet navigation, safe text sizing and immersive reading */
+#lang{min-width:118px;max-width:145px;border-radius:11px}
+.reader-bar{position:fixed;z-index:12;left:0;right:0;bottom:0;display:flex;justify-content:space-around;gap:6px;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:color-mix(in srgb,var(--paper) 97%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+.reader-bar button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 5px;border:0;border-radius:11px;background:var(--rail);color:var(--ink);font-size:clamp(11px,2.7vw,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader-bar button:disabled{opacity:.35}.reader-bar button span{overflow:hidden;text-overflow:ellipsis}
+#rd{padding-bottom:68px;min-height:100dvh}
+#rd main{width:min(calc(100% - 24px),var(--w));min-width:0}
+button,.btn,.tabs button,.pn button.it{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.rb button{flex:none;min-width:40px;padding:8px clamp(7px,1.3vw,13px);font-size:clamp(11px,2vw,14px)}
+.t{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.welcome h1,.sech h2,.ci b,.meta b,.cv b,.stat small{overflow-wrap:anywhere;word-break:normal}
+@media (max-width:760px){
+ #lang{min-width:98px;width:108px;padding:7px 5px;font-size:11px}
+ .rb{gap:4px!important}.rb button{min-width:36px;padding:7px 6px;font-size:11px}
+ .wide-label{display:none}
+ .t{font-size:12px;max-width:28vw}
+ #ed{font-size:0}.reader-bar{gap:4px;padding-top:7px}
+ .reader-bar button{font-size:11px;gap:3px;padding:8px 3px}
+ #rd main{margin:8px auto 12px;padding:clamp(18px,4vw,30px) clamp(14px,4vw,24px);width:calc(100% - 16px)}
+ .text{font-size:clamp(15px,var(--fs),22px);overflow-wrap:anywhere;word-break:normal}
+ h1.ch{font-size:clamp(21px,5.5vw,28px);overflow-wrap:anywhere}
+ .foot button{font-size:clamp(10px,2.8vw,12px);overflow-wrap:anywhere}
+ .content{min-width:0}.actions .btn{min-width:0;white-space:normal;text-align:center}
+}
+@media (min-width:761px) and (max-width:1100px){.reader-bar{left:0;right:0}.rb{gap:6px}.wide-label{font-size:12px}}
+/* Immersive mode keeps navigation visible and gives the page all remaining space */
+body.focus #rd{padding-bottom:calc(62px + env(safe-area-inset-bottom));min-height:100dvh}
+body.focus #rd main{position:fixed;z-index:2;top:66px;bottom:calc(62px + env(safe-area-inset-bottom));left:0;right:0;width:100%;max-width:none;height:auto;overflow:auto;margin:0;padding:clamp(16px,3vw,38px) clamp(16px,5vw,64px);border:0;border-radius:0;box-shadow:none;background:var(--paper)}
+body.focus #rd header.rh{position:fixed;top:0;left:0;right:0;z-index:14}
+body.focus #rd header.rh .rb{padding-top:calc(7px + env(safe-area-inset-top));padding-bottom:7px}
+body.focus #rd .prog{height:2px}
+body.focus #rd .reader-bar{z-index:15}
+body.focus #rd h1.ch{font-size:clamp(22px,3.2vw,34px);margin-bottom:clamp(16px,3vh,30px)}
+body.focus #rd .text{max-width:none;font-size:clamp(15px,var(--fs),24px);line-height:1.85}
+body.focus #rd .foot{margin-bottom:12px}
+body.focus #rd #edit{max-width:900px;margin:0 auto}
+@media(max-width:760px){body.focus #rd main{top:58px;bottom:calc(58px + env(safe-area-inset-bottom));padding:18px 16px}body.focus #rd .text{line-height:1.75}body.focus #rd .reader-bar{padding-bottom:calc(7px + env(safe-area-inset-bottom))}}
+
+
+/* v3 fixes: theme-aware contrast and compact single-line mobile header */
+.welcome h1,.stat strong,.sech h2,.t,.text{color:var(--ink)}
+.sidebar,.top,header.rh,aside,.reader-bar{background:var(--paper)!important;border-color:var(--line)!important}
+#rd,body{background:var(--bg)}
+.brand{min-width:0;flex-wrap:nowrap}
+@media(max-width:760px){.brand{flex-wrap:nowrap;min-width:0}.brand img{width:104px;height:38px;flex:0 0 104px}.brand-caption{white-space:nowrap;max-width:none;font-size:9px}.top{flex-wrap:nowrap}.top .crumb{flex:1}.top #lang{flex:0 0 86px;width:86px}.top #thm0{flex:0 1 106px;width:106px}.top #thl{flex:0 0 36px}}
+@media(max-width:380px){.brand img{width:88px;height:34px;flex-basis:88px}.brand-caption{font-size:8px}.top{gap:4px}.top #lang{flex-basis:78px;width:78px}.top #thm0{flex-basis:94px;width:94px}.top #thl{flex-basis:32px;width:32px}}
+</style>
+<script src="libs/jszip.min.js"></script><script src="libs/mammoth.browser.min.js"></script><script src="libs/pdf.min.js"></script>
+</head>
+<body>
+<div id="lib"><div class="app">
+  <div class="sidebar">
+    <div class="brand"><img src="icons/kitaphana-logo.svg" alt="Kitaphana — открытая книга с пером"><span class="brand-caption">Ваша личная библиотека</span></div>
+    <div><div class="nl">МОИ ПОЛКИ</div>
+    <nav id="rail" aria-label="Полки"><div id="shl"></div>
+      <input id="shin" placeholder="Название полки">
+      <div class="er"><button id="shadd">Создать</button><button id="shren">Переименовать</button></div>
+      <button id="shdel">Удалить выбранную</button></nav></div>
+  </div>
+  <div>
+    <div class="top"><div class="crumb" id="crumb"></div><div class="sp"></div><select id="lang" aria-label="Язык интерфейса" title="Язык интерфейса"><option value="ru">Русский</option><option value="tk">Türkmençe</option></select><select id="thm0" title="Тема оформления"></select><button id="thl" aria-label="Следующая тема" title="Следующая тема">◐</button></div>
+    <div id="trans0"></div>
+    <div class="content">
+      <div class="welcome"><div><div class="eyebrow" id="dt"></div><h1>Ваша библиотека</h1><p>Продолжайте читать или найдите следующую любимую книгу.</p></div>
+        <div class="actions"><select id="dm" title="Как делить DOCX на главы"><option value="auto">DOCX: авто (ссылки → заголовки)</option><option value="links">DOCX: по ссылкам</option><option value="head">DOCX: по заголовкам</option></select>
+          <label class="btn">＋ Добавить книги<input id="file" type="file" multiple hidden></label>
+          <button id="nb" class="btn pri">＋ Новая книга</button></div></div>
+      <div class="stats"><div class="stat"><div class="stat-ico">▤</div><div><strong id="s1">0</strong><small>Книг в библиотеке</small></div></div><div class="stat"><div class="stat-ico">▦</div><div><strong id="s2">0</strong><small>Полок</small></div></div><div class="stat"><div class="stat-ico">✓</div><div><strong id="s3">0</strong><small>Прочитано</small></div></div></div>
+      <div class="sech" id="chd"><h2>Продолжить чтение</h2><small>Вы остановились здесь</small></div>
+      <div class="continue" id="cont"><div class="cc" id="cc"><div class="mc" id="cmc"></div><div class="ci"><small>В ПРОЦЕССЕ ЧТЕНИЯ</small><b id="ctt"></b><p id="cts"></p><div class="bar"><i id="cbar"></i></div></div><button class="resume" id="cgo">Читать →</button></div>
+        <label class="dz" for="file"><div><div style="font-size:24px">＋</div><b>Добавьте книги в библиотеку</b><span>Нажмите, чтобы выбрать файлы на планшете</span></div></label></div>
+      <div class="sech"><h2 id="shtitle"></h2><small id="shcnt"></small></div>
+      <div id="grid"></div>
+    </div>
+  </div>
+</div></div>
+<div id="rd" hidden>
+  <header class="rh">
+    <div class="rb"><button id="back" aria-label="Назад в библиотеку">←</button><button id="menu" aria-label="Главы">☰ <span class="wide-label">Главы</span></button><button id="libtop" aria-label="Библиотека">▦ <span class="wide-label">Библиотека</span></button>
+      <div class="t" id="title">Книга<small id="sub"></small></div>
+      <button id="bm" aria-label="Закладка">☆</button><button id="ed">✎ <span class="wide-label">Главы</span></button><button id="fc" aria-label="Полноэкранный режим">⛶</button></div>
+    <div id="trans" aria-live="polite"><span id="tt"></span><div class="tb"><i></i></div></div>
+    <div class="prog"><i id="pg"></i></div>
+  </header>
+  <div id="shade"></div>
+  <aside id="side">
+    <div class="sbk"><div class="mc" id="sbc"></div><div><b id="sbt"></b><small id="sbs"></small></div></div>
+    <div class="tabs" role="tablist"><button data-p="toc" aria-selected="true">Главы</button><button data-p="srch">Поиск</button><button data-p="bms">Метки</button><button data-p="view">Вид</button><button data-p="qts">Цитаты</button></div>
+    <div class="pn" id="toc"></div>
+    <div class="pn" id="srch" hidden><input id="q" type="search" placeholder="Слово или фраза, Enter"><div id="res"></div></div>
+    <div class="pn" id="bms" hidden></div>
+    <div class="pn" id="qts" hidden></div>
+    <div class="pn" id="view" hidden>
+      <div class="row"><label>Размер текста</label><button id="a-">А−</button><button id="a+">А+</button></div>
+      <div class="row"><label>Шрифт</label><select id="ff"><option value="s">С засечками</option><option value="n">Без засечек</option></select></div>
+      <div class="row"><label>Ширина строки</label><select id="wd"><option value="34rem">Узкая</option><option value="42rem">Средняя</option><option value="54rem">Широкая</option></select></div>
+      <div class="row"><label>Тема</label><select id="thm"></select></div>
+      <p style="color:var(--mute);font-size:13px">Выделите текст мышью — появится панель: цвет выделения или «В цитаты». Клик по выделению меняет цвет или снимает его. Клавиши: ← → главы, F режим чтения, Ctrl+F поиск.</p></div>
+  </aside>
+  <main>
+    <div id="view1"><h1 class="ch"><b id="num"></b><span id="h"></span></h1><div class="text" id="body"></div>
+      <div class="foot"><button id="prev">← Назад</button><span id="eta"></span><button id="next">Вперёд →</button></div></div>
+    <div id="edit" hidden>
+      <input id="bt" placeholder="Название книги"><input id="et" placeholder="Название главы" style="margin-top:8px">
+      <textarea id="eb" placeholder="Текст главы"></textarea>
+      <div class="er"><button id="eadd" class="pri">+ Глава после этой</button><button id="esplit">Разделить по курсору</button><button id="emerge">Слить с предыдущей</button><button id="eup">↑</button><button id="edown">↓</button><button id="edel">Удалить главу</button><button id="edone">Готово</button></div>
+    </div>
+  </main>
+  <nav class="reader-bar" id="readerbar" aria-label="Навигация по книге">
+    <button id="barprev" aria-label="Предыдущая глава">‹ <span>Назад</span></button>
+    <button id="barchapters" aria-label="Оглавление">☰ <span>Главы</span></button>
+    <button id="barlibrary" aria-label="Библиотека">▦ <span>Библиотека</span></button>
+    <button id="barnext" aria-label="Следующая глава"><span>Вперёд</span> ›</button>
+  </nav>
+</div>
+<div id="hb" hidden><button class="sw" data-c="y" style="background:#ffd500" aria-label="Жёлтый"></button><button class="sw" data-c="g" style="background:#4caf50" aria-label="Зелёный"></button><button class="sw" data-c="p" style="background:#f472b6" aria-label="Розовый"></button><button class="sw" data-c="b" style="background:#42a5f5" aria-label="Синий"></button><button id="hq">❝ В цитаты</button><button id="hx" hidden>✕ Снять</button></div>
+<div id="drop">Отпустите файлы, чтобы добавить в библиотеку</div>
+<script>
+var WORKER="libs/pdf.worker.min.js",MEM={},KV={m:"none"},DB,tmo,$=function(i){return document.getElementById(i)};
+var S={lib:{books:[],shelves:[],set:null},cur:null,ch:[],bm:[],hl:[],qt:[],done:{},i:0,q:"",shelf:"",edit:false,set:{fs:19,ff:"s",w:"42rem",th:"auto",dm:"auto"}};
+function uid(){return"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function rx(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function dec(b){var h=new TextDecoder("latin1").decode(b.slice(0,200)),m=/encoding=["']([\w-]+)/i.exec(h);try{return new TextDecoder(m?m[1]:"utf-8",{fatal:!m}).decode(b)}catch(e){return new TextDecoder("windows-1251").decode(b)}}
+function split(t){
+  t=t.replace(/\r/g,"");
+  var re=/^[ \t]*((?:глава|часть|chapter|part)\s+[\dIVXLCivxlcА-Яа-я]+[^\n]*)$/gim,m,idx=[],out=[];
+  while((m=re.exec(t)))idx.push({p:m.index,e:m.index+m[0].length,t:m[1].trim()});
+  if(idx.length>1){
+    if(idx[0].p>200)out.push({t:"Начало",b:t.slice(0,idx[0].p).trim()});
+    idx.forEach(function(x,k){out.push({t:x.t,b:t.slice(x.e,k+1<idx.length?idx[k+1].p:t.length).trim()})});
+  }else{
+    var cur="",n=1;
+    t.split(/\n\s*\n/).forEach(function(p){cur+=p+"\n\n";if(cur.length>4000){out.push({t:"Часть "+n++,b:cur.trim()});cur=""}});
+    if(cur.trim())out.push({t:"Часть "+n,b:cur.trim()});
+  }
+  return out;
+}
+var LASTM="",THEMES=[["auto","Как в системе"],["light","Светлая"],["dark","Тёмная"],["sepia","Сепия"],["green","Зелёная"],["night","Ночь (чёрная)"],["contrast","Контрастная"],["aero","Windows 7 Aero"]];
+function blocks(e){
+  var t=e.tagName,o=[],x;
+  if(t==="UL"||t==="OL")[].forEach.call(e.querySelectorAll("li"),function(l){x=l.textContent.replace(/\s+/g," ").trim();if(x)o.push("• "+x)});
+  else if(t==="TABLE")[].forEach.call(e.querySelectorAll("tr"),function(r){x=[].map.call(r.cells,function(c){return c.textContent.trim()}).filter(Boolean).join(" | ");if(x)o.push(x)});
+  else{x=e.textContent.replace(/[ \t]+/g," ").trim();if(x)o.push(x)}
+  return o;
+}
+function clean(t){return t.replace(/\s*(\t|\.{2,}|…+)[\s.…]*\d+\s*$/,"").replace(/\s+/g," ").trim()}
+function ilinks(k){return[].filter.call(k.querySelectorAll('a[href^="#"]'),function(a){return a.getAttribute("href").length>1&&!/-(foot|end)note-/.test(a.getAttribute("href"))})}
+function byLinks(d){
+  var kids=[].slice.call(d.body.children),toc={},tg={},st=[],out=[];
+  kids.forEach(function(k,i){
+    var as=ilinks(k);if(!as.length)return;
+    var lt=as.reduce(function(n,a){return n+a.textContent.trim().length},0),tl=k.textContent.trim().length;
+    if(tl&&lt/tl>=.6){toc[i]=1;as.forEach(function(a){var id=a.getAttribute("href").slice(1);if(!tg[id])tg[id]=a.textContent})}
+  });
+  kids.forEach(function(k,i){
+    if(toc[i])return;
+    var a=[].filter.call(k.querySelectorAll("a[id]"),function(x){return tg.hasOwnProperty(x.id)})[0];
+    if(a)st.push({i:i,t:tg[a.id]});
+  });
+  if(st.length<2)return null;
+  function body(x,y){var o=[];for(var j=x;j<y;j++)if(!toc[j])blocks(kids[j]).forEach(function(z){o.push(z)});return o.join("\n\n")}
+  var pre=body(0,st[0].i);if(pre)out.push({t:"Начало",b:pre});
+  st.forEach(function(x,k){
+    var e=kids[x.i],own=e.textContent.replace(/\s+/g," ").trim(),h=!!own&&(/^H[1-6]$/.test(e.tagName)||own.length<=120);
+    out.push({t:clean(h?own:x.t)||"Раздел "+(k+1),b:body(h?x.i+1:x.i,k+1<st.length?st[k+1].i:kids.length)});
+  });
+  return out;
+}
+function byHead(d){
+  var out=[],cur=null;
+  [].forEach.call(d.body.children,function(e){
+    if(/^H[1-3]$/.test(e.tagName)){cur={t:e.textContent.trim()||"Раздел",b:""};out.push(cur)}
+    else{if(!cur){cur={t:"Начало",b:""};out.push(cur)}cur.b+=blocks(e).join("\n\n")+"\n\n"}
+  });
+  return out.length>1?out:null;
+}
+async function docx(b){
+  var r=await mammoth.convertToHtml({arrayBuffer:b},{convertImage:mammoth.images.imgElement(function(){return Promise.resolve({src:""})})}),
+    d=new DOMParser().parseFromString(r.value,"text/html"),m=S.set.dm||"auto",out=null;
+  if(m!=="head"){out=byLinks(d);if(out)LASTM="по ссылкам"}
+  if(!out&&m!=="links"){out=byHead(d);if(out)LASTM="по заголовкам"}
+  if(!out){var all=[];[].forEach.call(d.body.children,function(e){all=all.concat(blocks(e))});out=split(all.join("\n\n"));LASTM=m==="links"?"автоматически (ссылок-оглавления в файле нет)":"автоматически"}
+  return out;
+}
+async function epub(b){
+  var z=await JSZip.loadAsync(b),P=new DOMParser(),rd=function(p){return z.file(p)?z.file(p).async("string"):Promise.resolve("")};
+  var c=P.parseFromString(await rd("META-INF/container.xml"),"application/xml"),op=c.querySelector("rootfile").getAttribute("full-path"),dir=op.replace(/[^\/]*$/,"");
+  var o=P.parseFromString(await rd(op),"application/xml"),man={},out=[];
+  o.querySelectorAll("manifest > item").forEach(function(i){man[i.getAttribute("id")]=i.getAttribute("href")});
+  var refs=[].slice.call(o.querySelectorAll("spine > itemref"));
+  for(var r of refs){
+    var h=man[r.getAttribute("idref")];if(!h)continue;
+    var x=P.parseFromString(await rd(decodeURIComponent(dir+h.split("#")[0])),"text/html"),hd=x.querySelector("h1,h2,h3"),ps=[];
+    x.querySelectorAll("p,h1,h2,h3,h4,li").forEach(function(e){if(e!==hd){var t=e.textContent.replace(/\s+/g," ").trim();if(t)ps.push(t)}});
+    var body=ps.join("\n\n"),title=hd?hd.textContent.replace(/\s+/g," ").trim():"";
+    if(!title&&out.length&&body.length<3000)out[out.length-1].b+="\n\n"+body;
+    else if(body.length>30||title)out.push({t:title||"Раздел "+(out.length+1),b:body});
+  }
+  return out;
+}
+function fb2(s){
+  var d=new DOMParser().parseFromString(s,"application/xml"),out=[];
+  if(d.querySelector("parsererror"))throw Error("Файл FB2 повреждён");
+  d.querySelectorAll("body").forEach(function(bd){
+    if(bd.getAttribute("name")==="notes")return;
+    bd.querySelectorAll("section").forEach(function(sc){
+      var ps=[];sc.querySelectorAll(":scope > p, :scope > poem v, :scope > cite p, :scope > epigraph p").forEach(function(p){var t=p.textContent.trim();if(t)ps.push(t)});
+      var ti=sc.querySelector(":scope > title");
+      if(ps.length)out.push({t:ti?ti.textContent.replace(/\s+/g," ").trim():"Раздел "+(out.length+1),b:ps.join("\n\n")});
+    });
+  });
+  if(!out.length){var all=[];d.querySelectorAll("body p").forEach(function(p){all.push(p.textContent.trim())});out=split(all.join("\n\n"))}
+  return out;
+}
+async function pdf(b){
+  pdfjsLib.GlobalWorkerOptions.workerSrc=WORKER;
+  var d=await pdfjsLib.getDocument({data:new Uint8Array(b)}).promise,pages=[];
+  for(var i=1;i<=d.numPages;i++){
+    var tc=await(await d.getPage(i)).getTextContent(),lines=[],y=null,s="";
+    tc.items.forEach(function(it){var yy=it.transform[5];if(y!==null&&Math.abs(yy-y)>3){lines.push(s);s=""}s+=(s&&!/\s$/.test(s)&&it.str&&!/^\s/.test(it.str)?" ":"")+it.str;y=yy});
+    lines.push(s);
+    var mx=Math.max.apply(null,lines.map(function(l){return l.length})),t="";
+    lines.forEach(function(l){l=l.trim();if(!l)return;if(/-$/.test(l))t+=l.slice(0,-1);else t+=l+(l.length<mx*.7&&/[.!?»…:]$/.test(l)?"\n\n":" ")});
+    pages.push(t.trim());
+  }
+  if(!pages.join("").trim())throw Error("В PDF нет текстового слоя (скан). Нужен OCR.");
+  var idx=[],ol=await d.getOutline(),out=[];
+  if(ol)for(var o of ol){try{var de=typeof o.dest==="string"?await d.getDestination(o.dest):o.dest;idx.push({t:o.title,p:await d.getPageIndex(de[0])})}catch(e){}}
+  if(idx.length>1){idx.forEach(function(x,k){var bb=pages.slice(x.p,k+1<idx.length?idx[k+1].p:pages.length).join("\n\n").trim();if(bb)out.push({t:x.t,b:bb})})}
+  else for(var p=0;p<pages.length;p+=10)out.push({t:"Страницы "+(p+1)+"–"+Math.min(p+10,pages.length),b:pages.slice(p,p+10).join("\n\n")});
+  return out;
+}
+async function readFile(f){
+  LASTM="";var ext=f.name.split(".").pop().toLowerCase(),buf=await f.arrayBuffer(),ch;
+  if(ext==="txt")ch=split(dec(buf));
+  else if(ext==="docx")ch=await docx(buf);
+  else if(ext==="epub")ch=await epub(buf);
+  else if(ext==="fb2")ch=fb2(dec(buf));
+  else if(ext==="pdf")ch=await pdf(buf);
+  else if(ext==="zip"){var z=await JSZip.loadAsync(buf),e=Object.keys(z.files).filter(function(k){return/\.fb2$/i.test(k)})[0];if(!e)throw Error("В архиве нет .fb2");ch=fb2(dec(await z.files[e].async("arraybuffer")))}
+  else throw Error("Формат ."+ext+" не поддерживается");
+  if(!ch.length)throw Error("Не удалось найти текст");
+  return ch;
+}
+
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open("chitalka",1);r.onupgradeneeded=function(){r.result.createObjectStore("kv")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+async function kvInit(){
+  if(window.Neutralino&&window.NL_TOKEN){try{Neutralino.init();await new Promise(function(r){Neutralino.events.on("ready",r);setTimeout(r,3000)});await Neutralino.storage.getKeys();KV.m="nl";return}catch(e){}}
+  try{DB=await idb();KV.m="idb"}catch(e){KV.m="none"}
+}
+function kvGet(k){
+  if(KV.m==="nl")return Neutralino.storage.getData(k).then(JSON.parse).catch(function(){return null});
+  if(KV.m==="idb")return new Promise(function(res){var r=DB.transaction("kv").objectStore("kv").get(k);r.onsuccess=function(){res(r.result||null)};r.onerror=function(){res(null)}});
+  return Promise.resolve(MEM[k]||null);
+}
+function kvSet(k,v){
+  if(KV.m==="nl")return Neutralino.storage.setData(k,JSON.stringify(v)).catch(function(){});
+  if(KV.m==="idb")return new Promise(function(res){var t=DB.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=res;t.onerror=res});
+  MEM[k]=v;return Promise.resolve();
+}
+function kvDel(k){
+  if(KV.m==="nl")return Neutralino.storage.setData(k).catch(function(){});
+  if(KV.m==="idb")return new Promise(function(res){var t=DB.transaction("kv","readwrite");t.objectStore("kv").delete(k);t.oncomplete=res;t.onerror=res});
+  delete MEM[k];return Promise.resolve();
+}
+function saveLib(){return kvSet("lib",S.lib)}
+function bk(){return{ch:S.ch,bm:S.bm,hl:S.hl,qt:S.qt,done:S.done}}
+function saveBook(){S.cur.n=S.ch.length;return Promise.all([kvSet(S.cur.id,bk()),saveLib()])}
+function note(m){var e=$("rd").hidden?$("trans0"):$("tt");if($("rd").hidden){e.textContent=m;clearTimeout(tmo);tmo=setTimeout(function(){e.textContent=""},3500);return}flash(m,2200)}
+function flash(m,ms){$("tt").textContent=m;var t=$("trans");t.classList.remove("on");void t.offsetWidth;t.classList.add("on");clearTimeout(tmo);tmo=setTimeout(function(){t.classList.remove("on")},ms)}
+function show(v){$("lib").hidden=v!=="lib";$("rd").hidden=v!=="rd";document.body.classList.toggle("inrd",v==="rd");side(false)}
+/* library */
+function cg(b){var h=hue(b.id+b.title);return"linear-gradient(145deg,hsl("+h+" 34% 36%),hsl("+((h+25)%360)+" 38% 20%))"}
+function pcOf(b){return Math.round(((b.i||0)+(b.f||0))/Math.max(1,b.n)*100)}
+function deco(){
+  var bs=S.lib.books,l=bs.filter(function(b){return b.last}).sort(function(x,y){return y.last-x.last})[0],n=bs.filter(function(b){return!S.shelf||b.shelf===S.shelf}).length;
+  $("dt").textContent=new Date().toLocaleDateString(LANG==="tk"?"tk-TM":"ru-RU",{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
+  $("s1").textContent=bs.length;$("s2").textContent=S.lib.shelves.length;$("s3").textContent=bs.filter(function(b){return pcOf(b)>=99}).length;
+  $("crumb").innerHTML="Библиотека　/　<b></b>";$("crumb").lastChild.textContent=S.shelf||"Все книги";$("shcnt").textContent="Книг: "+n;
+  $("chd").hidden=$("cc").hidden=!l;$("cont").className="continue"+(l?"":" one");
+  if(l){$("cmc").style.background=cg(l);$("ctt").textContent=l.title;$("cts").textContent="Глава "+Math.min((l.i||0)+1,l.n)+" из "+l.n+" · "+pcOf(l)+"%";$("cbar").style.width=pcOf(l)+"%";$("cgo").onclick=function(){openBook(l.id)}}
+}
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function renderLib(){
+  show("lib");S.cur=null;deco();
+  var sl=$("shl");sl.innerHTML="";
+  [["","Все книги"]].concat(S.lib.shelves.map(function(s){return[s,s]})).forEach(function(x){
+    var n=S.lib.books.filter(function(b){return x[0]===""||b.shelf===x[0]}).length,b=document.createElement("button");
+    b.className="sh";b.innerHTML="<span></span><span></span>";b.firstChild.textContent=x[1];b.lastChild.textContent=n;
+    if(x[0]===S.shelf)b.setAttribute("aria-current","true");b.onclick=function(){S.shelf=x[0];renderLib()};sl.appendChild(b);
+  });
+  $("shtitle").textContent=S.shelf||"Все книги";$("shdel").hidden=$("shren").hidden=!S.shelf;
+  var g=$("grid");g.innerHTML="";
+  var bs=S.lib.books.filter(function(b){return!S.shelf||b.shelf===S.shelf});
+  if(!bs.length)g.innerHTML='<div class="empty">Здесь пока пусто. Добавьте книги кнопкой сверху или перетащите файлы в окно.</div>';
+  bs.forEach(function(b){
+    var c=document.createElement("div"),pc=Math.round(((b.i||0)+(b.f||0))/Math.max(1,b.n)*100);
+    c.className="card";c.innerHTML='<button class="cv"><span class="tiny"></span><b></b><span class="cf"></span></button><div class="meta"><b class="mt"></b><small></small><div class="bar"><i></i></div><div class="bf"></div></div><select aria-label="Полка"></select><div class="mn"><button class="dl">Удалить</button></div>';
+    var cv=c.querySelector(".cv");cv.style.background=cg(b);
+    cv.querySelector(".tiny").textContent=b.shelf||"Книга";cv.querySelector("b").textContent=b.title;cv.querySelector(".cf").textContent=b.n+" ГЛ.";
+    c.querySelector(".mt").textContent=b.title;c.querySelector("small").textContent=b.n+" гл.";c.querySelector(".bar i").style.width=pc+"%";c.querySelector(".bf").textContent=pc>=99?"Завершено":pc?pc+"% прочитано":"Не начато";
+    cv.onclick=function(){openBook(b.id)};
+    var sel=c.querySelector("select");sel.innerHTML='<option value="">Без полки</option>';
+    S.lib.shelves.forEach(function(s){var o=document.createElement("option");o.value=o.textContent=s;sel.appendChild(o)});
+    sel.value=b.shelf||"";sel.onchange=function(){b.shelf=sel.value;saveLib().then(renderLib)};
+    var d=c.querySelector(".dl");d.onclick=function(){if(d.dataset.s){S.lib.books.splice(S.lib.books.indexOf(b),1);kvDel(b.id);saveLib().then(renderLib)}else{d.dataset.s=1;d.textContent="Точно?"}};
+    g.appendChild(c);
+  });
+}
+async function addFiles(fs){
+  for(var f of fs){
+    try{note("Читаю «"+f.name+"»…");var ch=await readFile(f);ch.forEach(function(c){c.id=uid()});
+      var b={id:uid(),title:f.name.replace(/(\.fb2)?\.[^.]+$/i,""),shelf:S.shelf,i:0,f:0,n:ch.length,added:Date.now()};
+      await kvSet(b.id,{ch:ch,bm:[],done:{}});S.lib.books.push(b);await saveLib();note("Добавлено: "+b.title+(LASTM?" · главы "+LASTM:""));renderLib();
+    }catch(e){note("Ошибка «"+f.name+"»: "+e.message)}
+  }
+}
+$("file").onchange=function(e){addFiles([].slice.call(e.target.files));e.target.value=""};
+$("nb").onclick=async function(){
+  var b={id:uid(),title:"Новая книга",shelf:S.shelf,i:0,f:0,n:1,added:Date.now()};
+  await kvSet(b.id,{ch:[{id:uid(),t:"Глава 1",b:""}],bm:[],done:{}});S.lib.books.push(b);await saveLib();await openBook(b.id);setEdit(true);
+};
+$("shadd").onclick=function(){var v=$("shin").value.trim();if(!v||S.lib.shelves.indexOf(v)>=0)return;S.lib.shelves.push(v);S.shelf=v;$("shin").value="";saveLib().then(renderLib)};
+$("shren").onclick=function(){var v=$("shin").value.trim();if(!v||!S.shelf||S.lib.shelves.indexOf(v)>=0)return;var o=S.shelf;S.lib.shelves[S.lib.shelves.indexOf(o)]=v;S.lib.books.forEach(function(b){if(b.shelf===o)b.shelf=v});S.shelf=v;$("shin").value="";saveLib().then(renderLib)};
+$("shdel").onclick=function(){var d=$("shdel");if(!d.dataset.s){d.dataset.s=1;d.textContent="Точно? Книги останутся";return}delete d.dataset.s;d.textContent="Удалить выбранную";var o=S.shelf;S.lib.shelves.splice(S.lib.shelves.indexOf(o),1);S.lib.books.forEach(function(b){if(b.shelf===o)b.shelf=""});S.shelf="";saveLib().then(renderLib)};
+/* reader */
+async function openBook(id){
+  var m=S.lib.books.filter(function(b){return b.id===id})[0],d=await kvGet(id);
+  if(!m||!d){note("Книга не найдена");return}
+  S.cur=m;m.last=Date.now();S.ch=d.ch;S.ch.forEach(function(c){c.id=c.id||uid()});S.bm=d.bm||[];S.hl=d.hl||[];S.qt=d.qt||[];S.done=d.done||{};S.i=Math.min(m.i||0,S.ch.length-1);S.q="";S.edit=false;
+  $("title").firstChild.nodeValue=m.title;show("rd");$("view1").hidden=false;$("edit").hidden=true;render(m.f||0);history.pushState({rd:1},"");
+}
+function sm(x){x=esc(x);return S.q?x.replace(new RegExp(rx(esc(S.q)),"gi"),function(m){return'<mark class="s">'+m+"</mark>"}):x}
+function isq(g){return S.qt.some(function(q){return q.g===g})}
+function ptxt(t,pi,hs){
+  var ar=hs.filter(function(h){return h.p===pi}).map(function(h){var a=h.a,b=h.b;if(t.slice(a,b)!==h.q){a=t.indexOf(h.q);if(a<0)return null;b=a+h.q.length}return{a:a,b:b,g:h.g,col:h.col}}).filter(Boolean).sort(function(x,y){return x.a-y.a}),o="",pos=0;
+  ar.forEach(function(x){if(x.a<pos)return;o+=sm(t.slice(pos,x.a))+'<mark class="hl'+(isq(x.g)?" q":"")+'" data-g="'+x.g+'" data-c="'+x.col+'">'+sm(t.slice(x.a,x.b))+"</mark>";pos=x.b});
+  return o+sm(t.slice(pos));
+}
+function frac(){var h=document.documentElement.scrollHeight-innerHeight;return h>0?scrollY/h:0}
+function prog(){if(S.cur)$("pg").style.width=((S.i+(S.edit?0:frac()))/Math.max(1,S.ch.length)*100)+"%"}
+var sp;function saveProg(){if(!S.cur)return;S.cur.i=S.i;S.cur.f=frac();clearTimeout(sp);sp=setTimeout(saveLib,500)}
+function sbook(){$("sbc").style.background=cg(S.cur);$("sbt").textContent=S.cur.title;$("sbs").textContent=S.ch.length+(LANG==="tk"?" bap":" гл.")}
+function render(f){
+  var c=S.ch[S.i];if(!c)return;sbook();
+  $("num").textContent=S.i+1;$("h").textContent=c.t;
+  var hs=S.hl.filter(function(h){return h.c===c.id}),
+    html=c.b.split(/\n\s*\n/).filter(function(p){return p.trim()}).map(function(p,i){return"<p>"+ptxt(p.replace(/\n/g," "),i,hs)+"</p>"}).join("")||'<p style="color:var(--mute)">Глава пока пуста. Нажмите «✎ Главы», чтобы написать текст.</p>';
+  $("body").innerHTML=html;
+  $("sub").textContent=(LANG==="tk"?"Bap ":"Глава ")+(S.i+1)+(LANG==="tk"?" / ":" из ")+S.ch.length;
+  $("prev").disabled=S.i===0;$("next").disabled=S.i===S.ch.length-1;
+  $("eta").textContent="≈ "+Math.max(1,Math.round(c.b.length/1100))+" мин";
+  $("bm").textContent=S.bm.some(function(b){return b.c===c.id})?"★":"☆";
+  var tc=$("toc");tc.innerHTML="";
+  S.ch.forEach(function(x,k){var b=document.createElement("button");b.className="it"+(S.done[x.id]?" done":"");b.textContent=x.t||"Без названия";if(k===S.i)b.setAttribute("aria-current","true");b.onclick=function(){go(k);side(false)};tc.appendChild(b)});
+  bms();qts();
+  if(S.edit){$("et").value=c.t;$("eb").value=c.b;$("bt").value=S.cur.title;$("eup").disabled=S.i===0;$("emerge").disabled=S.i===0;$("edown").disabled=S.i===S.ch.length-1}
+  else{var m=document.querySelector("mark.s");if(m)m.scrollIntoView({block:"center"});else window.scrollTo(0,f?f*(document.documentElement.scrollHeight-innerHeight):0)}
+  prog();saveProg();
+}
+function go(k,f){
+  if(k<0||k>=S.ch.length||(k===S.i&&f===undefined))return;
+  var from=S.i;
+  if(k!==from){S.done[S.ch[from].id]=true;flash("Переход: "+S.ch[from].t+" → "+S.ch[k].t,1800);
+}
+  S.i=k;render(f||0);if(!S.edit)kvSet(S.cur.id,bk());
+}
+function bms(){
+  var p=$("bms");p.innerHTML=S.bm.length?"":"<p style='color:var(--mute)'>Закладок пока нет. Нажмите ☆ вверху.</p>";
+  S.bm.forEach(function(b,k){var i=S.ch.findIndex(function(x){return x.id===b.c});if(i<0)return;var e=document.createElement("button");e.className="it";e.innerHTML="<span></span><small></small>";e.firstChild.textContent=S.ch[i].t;e.lastChild.textContent="Глава "+(i+1)+", "+Math.round(b.f*100)+"%";e.onclick=function(){S.q="";setEdit(false);go(i,b.f);side(false)};var w=document.createElement("div"),x=document.createElement("button");w.className="bmr";x.className="x";x.textContent="✕";x.setAttribute("aria-label","Удалить закладку");x.onclick=function(){S.bm.splice(k,1);saveBook();render(frac())};w.appendChild(e);w.appendChild(x);p.appendChild(w)});
+}
+function search(){
+  var q=$("q").value.trim(),r=$("res");r.innerHTML="";if(q.length<2)return;
+  var n=0,low=q.toLowerCase();S.q=q;
+  S.ch.forEach(function(c,k){var t=c.b.replace(/\s+/g," "),lt=t.toLowerCase(),p=lt.indexOf(low),cnt=0;
+    while(p>=0&&n<60){if(cnt<2){var e=document.createElement("button");e.className="it";e.innerHTML="<span></span><small></small>";e.firstChild.textContent=c.t;e.lastChild.textContent="…"+t.slice(Math.max(0,p-35),p+q.length+45)+"…";e.onclick=function(){setEdit(false);go(k,0);side(false)};r.appendChild(e);n++}cnt++;p=lt.indexOf(low,p+q.length)}});
+  if(!n)r.innerHTML="<p style='color:var(--mute)'>Ничего не найдено.</p>";
+}
+/* chapter editor */
+function setEdit(on){S.edit=on;$("view1").hidden=on;$("edit").hidden=!on;$("ed").textContent=on?"✓ Читать":"✎ Главы";if(on){render(0);$("eb").focus()}else{saveBook();render(0)}}
+$("ed").onclick=function(){setEdit(!S.edit)};$("edone").onclick=function(){setEdit(false)};
+var et;function dirty(){clearTimeout(et);et=setTimeout(saveBook,700)}
+$("et").oninput=function(){S.ch[S.i].t=this.value;dirty()};
+$("eb").oninput=function(){S.ch[S.i].b=this.value;dirty()};
+$("bt").oninput=function(){S.cur.title=this.value||"Без названия";$("title").firstChild.nodeValue=S.cur.title;sbook();dirty()};
+function struct(){saveBook();render(0)}
+$("eadd").onclick=function(){S.ch.splice(S.i+1,0,{id:uid(),t:"Глава "+(S.ch.length+1),b:""});S.i++;struct();$("et").focus();$("et").select()};
+$("esplit").onclick=function(){var c=S.ch[S.i],p=$("eb").selectionStart;if(p<=0||p>=c.b.length){flash("Поставьте курсор в тексте, где начнётся новая глава",2500);return}
+  var rest=c.b.slice(p).trim();c.b=c.b.slice(0,p).trim();S.ch.splice(S.i+1,0,{id:uid(),t:"Глава "+(S.ch.length+1),b:rest});S.i++;struct()};
+$("emerge").onclick=function(){if(S.i<1)return;var p=S.ch[S.i-1],c=S.ch.splice(S.i,1)[0];p.b=(p.b+"\n\n"+c.b).trim();S.i--;struct()};
+$("eup").onclick=function(){if(S.i<1)return;var c=S.ch.splice(S.i,1)[0];S.ch.splice(--S.i,0,c);struct()};
+$("edown").onclick=function(){if(S.i>=S.ch.length-1)return;var c=S.ch.splice(S.i,1)[0];S.ch.splice(++S.i,0,c);struct()};
+$("edel").onclick=function(){var d=$("edel");if(S.ch.length<2){flash("Нельзя удалить единственную главу",2000);return}
+  if(!d.dataset.s){d.dataset.s=1;d.textContent="Точно удалить?";setTimeout(function(){delete d.dataset.s;d.textContent="Удалить главу"},3000);return}
+  delete d.dataset.s;d.textContent="Удалить главу";S.ch.splice(S.i,1);S.i=Math.min(S.i,S.ch.length-1);struct()};
+/* highlights & quotes */
+var HB={g:null,sel:null};
+function off(el,n,o){var r=document.createRange();r.selectNodeContents(el);r.setEnd(n,o);return r.toString().length}
+function pieces(r){var o=[];[].forEach.call($("body").children,function(el,i){if(!r.intersectsNode(el))return;var a=el.contains(r.startContainer)?off(el,r.startContainer,r.startOffset):0,b=el.contains(r.endContainer)?off(el,r.endContainer,r.endOffset):el.textContent.length,t=el.textContent;while(a<b&&/\s/.test(t[a]))a++;while(b>a&&/\s/.test(t[b-1]))b--;if(b>a)o.push({p:i,a:a,b:b,q:t.slice(a,b)})});return o}
+function hbShow(rc){var b=$("hb");$("hx").hidden=!HB.g;$("hq").textContent=HB.g&&isq(HB.g)?"★ Убрать из цитат":"❝ В цитаты";b.hidden=false;var w=b.offsetWidth,t=rc.top-b.offsetHeight-8;b.style.left=Math.max(6,Math.min(innerWidth-w-6,rc.left+rc.width/2-w/2))+"px";b.style.top=(t<6?rc.bottom+8:t)+"px"}
+function hbHide(){$("hb").hidden=true;HB.g=null;HB.sel=null}
+function qtext(g){return S.hl.filter(function(h){return h.g===g}).map(function(h){return h.q}).join("\n\n")}
+function hact(col,quote,del){
+  var ch=S.ch[S.i],g=HB.g;
+  if(del){S.hl=S.hl.filter(function(h){return h.g!==g});S.qt=S.qt.filter(function(q){return q.g!==g})}
+  else{
+    if(!g&&HB.sel){g=uid();HB.sel.forEach(function(x){S.hl.push({g:g,c:ch.id,p:x.p,a:x.a,b:x.b,q:x.q,col:col||"y"})});getSelection().removeAllRanges()}
+    if(!g)return;
+    if(col&&HB.g)S.hl.forEach(function(h){if(h.g===g)h.col=col});
+    if(quote){if(isq(g))S.qt=S.qt.filter(function(q){return q.g!==g});else S.qt.push({g:g,c:ch.id,t:qtext(g),d:Date.now()})}
+  }
+  hbHide();saveBook();render(frac());qts();
+}
+function cp(t){try{navigator.clipboard.writeText(t).then(function(){flash("Скопировано",1200)},fb)}catch(e){fb()}function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();flash("Скопировано",1200)}}
+function qts(){
+  var p=$("qts");p.innerHTML=S.qt.length?'<div class="er"><button id="qall">Копировать все</button></div>':"<p style='color:var(--mute)'>Цитат пока нет. Выделите текст и нажмите «В цитаты».</p>";
+  if(S.qt.length)$("qall").onclick=function(){cp(S.qt.map(function(q){return"«"+q.t+"»\n— "+S.cur.title}).join("\n\n"))};
+  S.qt.forEach(function(q){
+    var i=S.ch.findIndex(function(x){return x.id===q.c}),e=document.createElement("div");e.className="qi";e.innerHTML="<blockquote></blockquote><small></small><div class='er'><button class='c'>Копировать</button><button class='d'>Удалить</button></div>";
+    e.querySelector("blockquote").textContent=q.t;e.querySelector("small").textContent=i<0?"глава удалена":"Глава "+(i+1)+" · "+S.ch[i].t;
+    e.querySelector("blockquote").onclick=function(){if(i<0)return;setEdit(false);go(i,0);var m=document.querySelector('mark[data-g="'+q.g+'"]');if(m)m.scrollIntoView({block:"center"});side(false)};
+    e.querySelector(".c").onclick=function(){cp("«"+q.t+"»\n— "+S.cur.title)};
+    e.querySelector(".d").onclick=function(){S.qt=S.qt.filter(function(x){return x!==q});saveBook();render(frac());qts()};
+    p.appendChild(e);
+  });
+}
+function onSel(){setTimeout(function(){
+  if(S.edit||$("rd").hidden)return;var s=getSelection();
+  if(s.rangeCount&&!s.isCollapsed){var r=s.getRangeAt(0);if($("body").contains(r.commonAncestorContainer)){var pc=pieces(r);if(pc.length){HB.sel=pc;HB.g=null;hbShow(r.getBoundingClientRect())}}}
+},10)}
+$("body").addEventListener("mouseup",onSel);$("body").addEventListener("touchend",onSel);
+$("body").addEventListener("click",function(e){var m=e.target.closest&&e.target.closest("mark.hl");if(getSelection().isCollapsed){if(m){HB.g=m.dataset.g;HB.sel=null;hbShow(m.getBoundingClientRect())}else hbHide()}});
+document.addEventListener("mousedown",function(e){if(!$("hb").contains(e.target))hbHide()});
+$("hb").onmousedown=function(e){e.preventDefault()};
+[].forEach.call(document.querySelectorAll("#hb .sw"),function(b){b.onclick=function(){hact(b.dataset.c,false)}});
+$("hq").onclick=function(){hact(null,true)};$("hx").onclick=function(){hact(null,false,true)};
+/* Interface language: Russian / Turkmen. Book text is deliberately never translated. */
+var LANG=S.lib.lang||"ru";
+var RU_TK={
+"Ваша личная библиотека":"Şahsy kitaphanaňyz","МОИ ПОЛКИ":"Meniň tekjelerim","Название полки":"Tekjäniň ady","Создать":"Döret","Переименовать":"Adyny üýtget","Удалить выбранную":"Saýlanan tekjäni poz","Все книги":"Ähli kitaplar","Библиотека":"Kitaphana","Тема оформления":"Bezegiň temasy","Ваша библиотека":"Siziň kitaphanaňyz","Продолжайте читать или найдите следующую любимую книгу.":"Okamagy dowam ediň ýa-da täze halaýan kitabyňyzy tapyň.","Добавить книги":"Kitap goş","Новая книга":"Täze kitap","Книг в библиотеке":"Kitaphanadaky kitaplar","Полок":"Tekjeler","Прочитано":"Okaldy","Продолжить чтение":"Okamagy dowam et","Вы остановились здесь":"Şu ýerde saklandyňyz","В ПРОЦЕССЕ ЧТЕНИЯ":"OKALÝAR","Читать →":"Okamak →","Добавьте книги в библиотеку":"Kitaphana kitap goşuň","Нажмите, чтобы выбрать файлы на планшете":"Faýllary saýlamak üçin basyň","Книг:":"Kitaplar:","ГЛ.":"bap","гл.":"bap","Главы":"Baplar","Поиск":"Gözleg","Метки":"Bellikler","Вид":"Görnüş","Цитаты":"Sitatlar","Размер текста":"Tekstiň ölçegi","Шрифт":"Şrift","С засечками":"Serifli","Без засечек":"Serifsiz","Ширина строки":"Setiriň giňligi","Узкая":"Dar","Средняя":"Orta","Широкая":"Giň","Тема":"Tema","Слово или фраза, Enter":"Söz ýa-da söz düzümi, Enter","Выделите текст мышью — появится панель: цвет выделения или «В цитаты». Клик по выделению меняет цвет или снимает его. Клавиши: ← → главы, F режим чтения, Ctrl+F поиск.":"Teksti saýlaň — reňklemek ýa-da sitata goşmak paneli peýda bolar. Saýlanan tekste basmak reňkini üýtgedýär ýa-da aýyrýar. Düwmeler: ← → baplar, F okamak tertibi, Ctrl+F gözleg.","Назад":"Yza","Вперёд":"Öňe","Назад в библиотеку":"Kitaphana dolan","Предыдущая глава":"Öňki bap","Следующая глава":"Indiki bap","Оглавление":"Mazmuny","Библиотека":"Kitaphana","Закладка":"Sahypa belligi","Режим чтения":"Okamak tertibi","Полноэкранный режим":"Doly ekran tertibi","В цитаты":"Sitatlara","Снять":"Aýyr","Жёлтый":"Sary","Зелёный":"Ýaşyl","Розовый":"Gülgüne","Синий":"Gök","Глава пока пуста. Нажмите «✎ Главы», чтобы написать текст.":"Bap häzirlikçe boş. Tekst ýazmak üçin «✎ Baplar» düwmesine basyň.","Книга":"Kitap","Без названия":"Ady ýok","Завершено":"Tamamlandy","прочитано":"okaldy","Не начато":"Başlanmady","Удалить":"Poz","Точно?":"Anykmy?","Добавить книги в библиотеку":"Kitaphana kitap goşuň","Отпустите файлы, чтобы добавить в библиотеку":"Kitaphana goşmak üçin faýllary goýberiň","Светлая":"Açyk","Тёмная":"Garaňky","Сепия":"Sepiýa","Зелёная":"Ýaşyl","Ночь (чёрная)":"Gije (gara)","Контрастная":"Kontrast","Как в системе":"Ulgamdaky ýaly","Windows 7 Aero":"Windows 7 Aero","Как делить DOCX на главы":"DOCX faýlyny baplara bölmek","DOCX: авто (ссылки → заголовки)":"DOCX: awto (baglanyşyklar → sözbaşlar)","DOCX: по ссылкам":"DOCX: baglanyşyklar boýunça","DOCX: по заголовкам":"DOCX: sözbaşlar boýunça","Добавить книги":"Kitap goş","Новая книга":"Täze kitap","Русский":"Русça","Türkmençe":"Türkmençe"
+};
+var TK_RU=Object.fromEntries(Object.entries(RU_TK).map(function(x){return[x[1],x[0]]}));
+function setLang(l){LANG=l==="tk"?"tk":"ru";document.documentElement.lang=LANG;S.lib.lang=LANG;saveLib();translateUI()}
+function translateUI(){if(typeof langObserver!=="undefined")langObserver.disconnect();var dict=LANG==="tk"?RU_TK:TK_RU,skip="#body,#eb,input,textarea,script,style";var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(function(n){if(n.parentElement&&n.parentElement.closest(skip))return;var raw=n.nodeValue.trim();if(dict[raw])n.nodeValue=n.nodeValue.replace(raw,dict[raw])});document.querySelectorAll("[placeholder]").forEach(function(e){var v=e.getAttribute("placeholder");if(dict[v])e.setAttribute("placeholder",dict[v])});document.querySelectorAll("[aria-label]").forEach(function(e){var v=e.getAttribute("aria-label");if(dict[v])e.setAttribute("aria-label",dict[v])});document.querySelectorAll("[title]").forEach(function(e){var v=e.getAttribute("title");if(dict[v])e.setAttribute("title",dict[v])});$("lang").value=LANG;if(typeof langObserver!=="undefined")langObserver.observe(document.body,{subtree:true,childList:true,characterData:true})}
+var langObserver=new MutationObserver(function(){if(LANG==="tk")translateUI()});
+langObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+/* ui */
+function side(o){$("side").classList.toggle("open",o);$("shade").classList.toggle("on",o)}
+function tab(p){document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.p===p)});["toc","srch","bms","qts","view"].forEach(function(x){$(x).hidden=x!==p})}
+function apply(){var r=document.documentElement,s=S.set;r.style.setProperty("--fs",s.fs+"px");r.style.setProperty("--w",s.w);
+  r.style.setProperty("--ff",s.ff==="n"?'"Segoe UI",system-ui,sans-serif':'Cambria,Georgia,"Times New Roman",serif');
+  if(s.th==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",s.th);
+  $("ff").value=s.ff;$("wd").value=s.w;$("thm").value=$("thm0").value=s.th;$("dm").value=s.dm||"auto";S.lib.set=s;saveLib()}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){tab(b.dataset.p)}});
+$("menu").onclick=function(){side(true);tab("toc")};$("shade").onclick=function(){side(false)};
+$("libtop").onclick=function(){saveBook();renderLib()};
+$("barprev").onclick=function(){go(S.i-1)};$("barnext").onclick=function(){go(S.i+1)};
+$("barchapters").onclick=function(){side(true);tab("toc")};$("barlibrary").onclick=function(){saveBook();renderLib()};
+$("lang").onchange=function(){setLang(this.value)};
+$("back").onclick=function(){side(false);if(S.edit)setEdit(false);else saveBook();if(history.state&&history.state.rd)history.back();else renderLib()};
+$("prev").onclick=function(){go(S.i-1)};$("next").onclick=function(){go(S.i+1)};
+$("a-").onclick=function(){S.set.fs=Math.max(13,S.set.fs-1);apply()};$("a+").onclick=function(){S.set.fs=Math.min(32,S.set.fs+1);apply()};
+$("ff").onchange=function(){S.set.ff=this.value;apply()};$("wd").onchange=function(){S.set.w=this.value;apply()};$("thm").onchange=$("thm0").onchange=function(){S.set.th=this.value;apply()};$("dm").onchange=function(){S.set.dm=this.value;apply()};
+$("thl").onclick=function(){var k=THEMES.map(function(t){return t[0]}).indexOf(S.set.th);S.set.th=THEMES[(k+1)%THEMES.length][0];apply();note("Тема: "+THEMES.filter(function(t){return t[0]===S.set.th})[0][1])};
+$("bm").onclick=function(){var id=S.ch[S.i].id,k=S.bm.findIndex(function(b){return b.c===id});if(k>=0)S.bm.splice(k,1);else S.bm.push({c:id,f:frac()});saveBook();render(frac())};
+$("fc").onclick=function(){document.body.classList.toggle("focus");$("fc").setAttribute("aria-pressed",document.body.classList.contains("focus")?"true":"false")};
+$("q").onkeydown=function(e){if(e.key==="Enter")search()};
+/* Reading gestures: horizontal swipe changes chapter; vertical movement remains native scrolling.
+   Android owns edge-to-edge system Back gestures, so they are intentionally not intercepted here. */
+var swipeStart=null;
+var swipeSurface=$("view1");
+swipeSurface.addEventListener("touchstart",function(e){
+  if(e.touches.length!==1||S.edit||$("side").classList.contains("open")){swipeStart=null;return}
+  var t=e.touches[0];
+  swipeStart={x:t.clientX,y:t.clientY,time:Date.now(),target:e.target};
+},{passive:true});
+swipeSurface.addEventListener("touchend",function(e){
+  if(!swipeStart||!e.changedTouches.length){swipeStart=null;return}
+  var t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y,dt=Date.now()-swipeStart.time;
+  var target=swipeStart.target,interactive=target&&target.closest&&target.closest("button,a,input,textarea,select,[contenteditable=true],mark.hl");
+  if(!interactive&&Math.abs(dx)>=65&&Math.abs(dx)>Math.abs(dy)*1.35&&dt<750&&!S.edit&&!$("side").classList.contains("open")){
+    if(dx<0)go(S.i+1);else go(S.i-1);
+  }
+  swipeStart=null;
+},{passive:true});
+swipeSurface.addEventListener("touchcancel",function(){swipeStart=null},{passive:true});
+document.addEventListener("keydown",function(e){
+  if($("rd").hidden)return;
+  if((e.ctrlKey||e.metaKey)&&e.key==="f"){e.preventDefault();side(true);tab("srch");$("q").focus();return}
+  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)||S.edit)return;
+  if(e.key==="ArrowRight")go(S.i+1);if(e.key==="ArrowLeft")go(S.i-1);if(e.key==="Escape")side(false);if(e.key==="f"||e.key==="а")$("fc").click();
+});
+var st,dc=0;
+addEventListener("scroll",function(){if(S.cur&&!S.edit){prog();clearTimeout(st);st=setTimeout(function(){saveProg();kvSet(S.cur.id,bk())},500)}},{passive:true});
+addEventListener("dragenter",function(e){e.preventDefault();dc++;$("drop").classList.add("on")});
+addEventListener("dragleave",function(){if(--dc<=0){dc=0;$("drop").classList.remove("on")}});
+addEventListener("dragover",function(e){e.preventDefault()});
+addEventListener("drop",function(e){e.preventDefault();dc=0;$("drop").classList.remove("on");if(e.dataTransfer.files.length)addFiles([].slice.call(e.dataTransfer.files))});
+addEventListener("beforeunload",function(){if(S.cur)saveBook()});
+THEMES.forEach(function(t){["thm","thm0"].forEach(function(id){var o=document.createElement("option");o.value=t[0];o.textContent=t[1];$(id).appendChild(o)})});
+/* Android/system Back navigation.
+   The OS edge-swipe remains native; this history layer handles its Back result consistently. */
+function keepHomeHistory(){history.pushState({kitaphanaHome:1},"",location.href)}
+function appBack(){
+  if(!$("side").classList.contains("open")&&$("rd").hidden){
+    if(S.cur)saveBook();
+    var msg=LANG==="tk"?"Programmadan çykmak isleýärsiňizmi?":"Выйти из программы?";
+    if(!confirm(msg)){keepHomeHistory();return false}
+    if(S.cur)saveBook();
+    return true;
+  }
+  if(!$("side").classList.contains("open")&&S.edit){setEdit(false);keepHomeHistory();return false}
+  if($("side").classList.contains("open")){side(false);keepHomeHistory();return false}
+  if(!$("rd").hidden){saveBook();renderLib();S.cur=null;keepHomeHistory();return false}
+  keepHomeHistory();return false;
+}
+addEventListener("popstate",function(){
+  if(!$("rd").hidden){
+    if($("side").classList.contains("open")){side(false);keepHomeHistory();return}
+    if(S.edit){setEdit(false);keepHomeHistory();return}
+    saveBook();renderLib();S.cur=null;keepHomeHistory();return;
+  }
+  var msg=LANG==="tk"?"Programmadan çykmak isleýärsiňizmi?":"Выйти из программы?";
+  if(!confirm(msg)){keepHomeHistory();return}
+  if(S.cur)saveBook();
+});
+document.addEventListener("backbutton",function(e){
+  if(e&&e.preventDefault)e.preventDefault();
+  appBack();
+},false);
+/* Initial history entry lets Android Back be handled on the library screen too. */
+keepHomeHistory();
+document.addEventListener("visibilitychange",function(){if(document.hidden&&S.cur)saveBook()});
+var sct;document.addEventListener("selectionchange",function(){clearTimeout(sct);sct=setTimeout(function(){if(S.edit||$("rd").hidden)return;var q=getSelection();if(q.rangeCount&&!q.isCollapsed)onSel();else if(!$("hb").hidden&&!HB.g)hbHide()},350)});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(async function(){await kvInit();var l=await kvGet("lib");if(l){S.lib=l;S.lib.books=l.books||[];S.lib.shelves=l.shelves||[];if(l.set)S.set=Object.assign(S.set,l.set);LANG=l.lang||"ru"}apply();setLang(LANG);renderLib()})();
+</script>
+</body>
+</html>
+
+<style></style>
